@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benchmarkable Center</title>
+<meta name="claude:search" content="Website for Benchmarkable: a yellow page with a smiley button that opens Account, with links to blank profile, store, contact and about pages, and a Connect With Us table.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd800;--ink:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 1rem/1.6 "Inter",system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:1.75rem 1rem;text-align:center}
+h1{margin:0;font-size:clamp(2rem,9vw,3.5rem);font-weight:200}
+h2{margin:0 0 1rem;font-size:1.4rem;font-weight:300}
+main{flex:1 0 auto;width:100%;max-width:32rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+footer{width:100%;max-width:32rem;margin:0 auto;padding:1rem 1.25rem 2rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+caption{padding-bottom:.6rem}
+th,td{border:1px solid var(--ink);padding:.65rem;text-align:left;font-weight:300;overflow-wrap:anywhere}
+th{width:32%}
+a{color:var(--ink)}
+.list a{display:block;padding:.9rem 0;border-bottom:1px solid var(--ink);text-decoration:none}
+.row{display:flex;justify-content:flex-end;padding:.75rem 0;margin-bottom:1rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#fab{width:3.5rem;height:3.5rem;border-radius:50%;border:1px solid var(--ink);color:var(--ink);display:grid;place-items:center}
+.win{border:1px solid var(--ink);border-radius:12px;overflow:hidden}
+.win a{display:grid;place-items:center;min-height:9rem;text-decoration:none;font-size:1.4rem}
+.win a+a{border-top:1px solid var(--ink)}
+
+/* refinement */
+*{-webkit-tap-highlight-color:transparent;accent-color:#000}
+::selection{background:#000;color:#ffd800}
+a,a:visited,a:active{color:#000}
+.win a:hover,.win a:active,#fab:hover{color:#ffd800!important}
+body{font-weight:300;-webkit-font-smoothing:antialiased}
+header{padding:2rem 1rem 1.25rem;border-bottom:1px solid rgba(0,0,0,.25)}
+h1{letter-spacing:-.02em;line-height:1.1}
+h2{font-weight:200;font-size:2rem;letter-spacing:-.01em}
+#back{transition:transform .2s}
+#back:hover{transform:translateX(-4px)}
+.win{border-radius:24px}
+.win a{min-height:10rem;font-weight:200;font-size:1.75rem}
+.win a,.list a,#fab{transition:background .2s,color .2s}
+.win a:hover,.win a:active,#fab:hover{background:#000;color:#ffd800}
+.list a{display:flex;justify-content:space-between;padding:1.15rem .5rem;font-size:1.1rem;border-bottom-color:rgba(0,0,0,.25)}
+.list a:hover{background:rgba(0,0,0,.07)}
+.row{border:0;border-top:1px solid rgba(0,0,0,.25);padding:1rem 0 0}
+table{font-size:.92rem}
+caption{font-size:1.15rem;text-align:left}
+th,td{border:0;border-bottom:1px solid rgba(0,0,0,.25);padding:.8rem .25rem}
+tr:first-child th{border-bottom-color:#000}
+td a{text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid #000;outline-offset:2px}
+/* black buttons */
+.win a,.list a,#back{background:#000!important;color:#ffd800!important}
+#fab,#fab:hover,#fab:active{background:#ffd800!important;color:#000!important}
+.win a+a{border-top:2px solid #ffd800}
+.list a{padding:1rem 1.25rem;margin-bottom:.6rem;border:0;border-radius:12px}
+#back{display:inline-block;width:2.75rem;height:2.75rem;padding:0!important;border-radius:50%;text-align:center;line-height:2.6rem!important}
+/* accordion */
+.acc{display:block;width:100%;text-align:left;font:inherit;font-size:1.1rem;background:#000;color:#ffd800;border:0;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.6rem;cursor:pointer}
+.slide{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s,visibility .3s;margin-bottom:.6rem}
+.slide>div{overflow:hidden;min-height:0}
+.acc[aria-expanded="true"]+.slide{grid-template-rows:1fr;visibility:visible}
+.slide th{width:50%}
+/* store pop-up */
+#pop{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:1.25rem}
+#pop[hidden]{display:none}
+#pop>div{position:relative;width:100%;max-width:28rem;height:min(24rem,70%);background:#ffd800;border:1px solid #000;border-radius:24px}
+#x{position:absolute;top:.75rem;right:.75rem;width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:#000;color:#ffd800;font-size:1.1rem;cursor:pointer}
+#txt{position:absolute;inset:4.25rem .5rem 1rem;overflow-y:auto;padding:0 1rem}
+#txt h3{font-weight:500;font-size:1.05rem;margin:1.5rem 0 .5rem}
+#pop>div{height:min(40rem,100%)!important}
+/* kite top halves */
+.win{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0;border-radius:0}
+.win a{min-height:12rem;align-content:end;padding-bottom:1.25rem;font-size:1.1rem;font-weight:300}
+.win a:first-child{clip-path:polygon(100% 0,100% 100%,0 100%);justify-content:end;padding-right:.75rem}
+.win a+a{clip-path:polygon(0 0,100% 100%,0 100%);justify-content:start;padding-left:.75rem;border-top:0}
+.win a:focus-visible{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Benchmarkable</h1></header>
+<div style="width:100%;max-width:32rem;margin:0 auto;padding:0 1.25rem;min-height:3rem"><a id="back" href="#" aria-label="Go back" style="display:inline-block;font-size:1.8rem;line-height:1;padding:.5rem 0;color:var(--ink);text-decoration:none">←</a></div>
+<main id="page" aria-live="polite"></main>
+
+<footer>
+<div class="row"><a id="fab" href="#Account" aria-label="Account"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14.5q4 3.5 8 0M9 9.5h.01M15 9.5h.01"/></svg></a></div>
+<table>
+<caption>Connect With Us</caption>
+<tr><th scope="col" style="font-weight:600">Platform</th><th scope="col" style="font-weight:600;width:auto">Account</th></tr>
+<tr><th scope="row">X</th><td><a href="https://x.com/Benchmarkable" target="_blank" rel="noopener">X.com/Benchmarkable</a></td></tr>
+<tr><th scope="row">YouTube</th><td><a href="https://youtube.com/@Benchmarkables" target="_blank" rel="noopener">youtube.com/@Benchmarkables</a></td></tr>
+<tr><th scope="row">Instagram</th><td><a href="https://instagram.com/Benchmarkable" target="_blank" rel="noopener">Instagram.com/Benchmarkable</a></td></tr>
+</table>
+</footer>
+
+
+<div id="pop" role="dialog" aria-modal="true" aria-label="Benchmarkable Store" hidden><div><button id="x" aria-label="Close">✕</button><div id="txt"></div></div></div>
+<template id="about">
+<h2>Benchmarkable</h2>
+<p>Benchmarkable — A platform dedicated to benchmarks, comparisons, standards, and measurable excellence across diverse fields.</p>
+<h3>Profiles &amp; Achievements</h3>
+<p>Users can create profiles showcasing their achievements, qualifications, credentials, and measurable accomplishments. Depending on the field, profiles may include academic and financial records, certificates, awards, scores, statistics, and other relevant metrics.</p>
+<p>Users can also submit documented evidence, including videos and other supporting materials, for achievements such as speedruns, creative works, and development projects. An official team of human reviewers evaluates submissions, verifies supporting evidence, and validates profiles to maintain credibility and authenticity.</p>
+<p>Profiles may feature customizable elements such as effects, nameplates, and other visual, auditory, and sensory enhancements, with features tailored to their respective fields.</p>
+<h3>Fields, Subfields &amp; Leaderboards</h3>
+<p>Benchmarkable features specific fields and their respective subfields, each with dedicated benchmarks, rankings, and leaderboards. Users can compare their accomplishments and standings against others within relevant categories.</p>
+<h3>Community Judgement &amp; Comments</h3>
+<p>Users can openly evaluate one another's profiles, leave comments, and discuss achievements. Profile comments can be temporarily restricted to private visibility using Benchmarkable Coins, the platform's virtual currency. Further details are available in the Store.</p>
+<p>For underage users, inappropriate language and expressions are automatically censored across comments to maintain a safer community environment.</p>
+<h3>Verification &amp; Access Requirements</h3>
+<p>Every user must provide relevant documentation supporting their participation in their chosen fields to obtain a full profile.</p>
+<p>Users who have not submitted the required documentation remain in Ghost Mode. Ghost Mode allows users to explore the platform but restricts profile creation and participation in the main profile-based community, including commenting, replying, and reacting.</p>
+<h3>Blabbery of the Non-Existent</h3>
+<p>Ghost Mode users have access to a dedicated communication section on their profiles called Blabbery of the Non-Existent.</p>
+<p>This section allows otherwise unverified users to communicate and interact with one another without requiring a verified Benchmarkable profile. It serves as a separate space for users who exist on the platform but have yet to establish their documented presence.</p>
+<h3>Age Requirements &amp; Content Moderation</h3>
+<p>Inappropriate words and expressions are automatically censored in communications within Blabbery of the Non-Existent.</p>
+<p>Users must confirm that they are 18 years of age or older, calculated according to the Gregorian calendar, to access this section.</p>
+<p>For the initial implementation, age eligibility relies on users explicitly confirming that they have reached the age of 18. Additional age-verification methods may be introduced in the future.</p>
+<p>Wholly owned by <a href="https://hnx.github.io/Boolnis" target="_blank" rel="noopener">Boolnis</a></p>
+</template>
+<script>
+var page=document.getElementById('page');
+var blank=['Practice','Leaderboard'];
+function show(){
+var h=location.hash.slice(1);
+page.innerHTML=h==='Account'?'<h2>Account</h2><nav class="list"><button class="acc" data-store>View Profile</button><button class="acc" data-store>Benchmarkable Store</button><button class="acc" aria-expanded="false">Contact Us</button><div class="slide"><div><table><tr><th scope="col">Purpose</th><th scope="col">Id</th></tr><tr><td>General &amp; Business Purposes</td><td></td></tr></table></div></div><button class="acc" data-store>About Us</button></nav>':h===''?'<div class="win"><a href="#Practice">Practice</a><a href="#Leaderboard">Leaderboard</a></div>':'';
+var empty=blank.indexOf(h)>-1;
+['footer','#fab'].forEach(function(q){document.querySelector(q).style.display=empty?'none':''});
+var b=document.getElementById('back');
+b.style.display=h?'':'none';
+b.href=empty&&h!=='Practice'&&h!=='Leaderboard'?'#Account':'#';
+window.scrollTo(0,0)}
+var pop=document.getElementById('pop');
+function setPop(open){pop.hidden=!open;document.querySelectorAll('body>:not(#pop):not(script)').forEach(function(el){el.inert=open});document.body.style.overflow=open?'hidden':''}
+document.getElementById('x').onclick=function(){setPop(false)};
+page.onclick=function(e){if(e.target.closest('[data-store]')){var label=e.target.closest('[data-store]').textContent,txt=document.getElementById('txt');pop.setAttribute('aria-label',label);txt.innerHTML=label==='About Us'?document.getElementById('about').innerHTML:'';setPop(true);txt.scrollTop=0;document.getElementById('x').focus();return}var a=e.target.closest('.acc');if(a)a.setAttribute('aria-expanded',a.getAttribute('aria-expanded')!=='true')};
+window.onhashchange=show;show();
+</script>
+</body>
+</html>
